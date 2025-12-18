@@ -1,0 +1,306 @@
+Graded Commit:80f9367a778e1819426ef73cf5ec2031ef6a23da
+
+
+start global init PRE_ALL pid=959959
+finish global init PRE_ALL pid=959959
+[----] Criterion v2.4.2
+[====] Running 5 tests from archive_suite:
+[RUN ] archive_suite::archive_Bad
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -aa < tests/rsrc/archive_Bad/ref.in > test_output/archive_Bad/test.out 2> test_output/archive_Bad/test.err)
+run(test -s test_output/archive_Bad/test.err)
+run(test -s test_output/archive_Bad/test.out)
+[PASS] archive_suite::archive_Bad: (0.02s)
+[RUN ] archive_suite::archive_manyFiles
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -a < tests/rsrc/archive_manyFiles/ref.in > test_output/archive_manyFiles/test.out 2> test_output/archive_manyFiles/test.err)
+run(test -s test_output/archive_manyFiles/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/archive_manyFiles/ref.out.strp test_output/archive_manyFiles/cpio_listing.txt.strp)
+1,5c1,5
+< -rw-r--r--   1 sys      daemon       3855 Nov 26  1974 usr/sys/ken/alloc.c
+< -rw-r--r--   1 sys      daemon       1011 Nov 26  1974 usr/source/s4/putc.s
+< -rw-r--r--   1 sys      daemon       2390 Nov 26  1974 usr/source/s3/atan.s
+< -rw-r--r--   1 sys      daemon       1735 Nov 26  1974 usr/c/c2h.c
+< -rw-rw-rw-   1 sys      daemon        294 Nov 26  1974 usr/games/ttt.k
+---
+> ?rw-r--r--   1 sys      daemon       3855 Nov 26  1974 usr/sys/ken/alloc.c
+> ?rw-r--r--   1 sys      daemon       1011 Nov 26  1974 usr/source/s4/putc.s
+> ?rw-r--r--   1 sys      daemon       2390 Nov 26  1974 usr/source/s3/atan.s
+> ?rw-r--r--   1 sys      daemon       1735 Nov 26  1974 usr/c/c2h.c
+> ?rw-rw-rw-   1 sys      daemon        294 Nov 26  1974 usr/games/ttt.k
+[----] tests/test_common.c:188: Assertion Failed
+[----]   
+[----]   The output was not what was expected (diff exited with status 1).
+[----]   
+[FAIL] archive_suite::archive_manyFiles: (0.03s)
+[RUN ] archive_suite::archive_manyFolders
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -a < tests/rsrc/archive_manyFolders/ref.in > test_output/archive_manyFolders/test.out 2> test_output/archive_manyFolders/test.err)
+run(test -s test_output/archive_manyFolders/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/archive_manyFolders/ref.out.strp test_output/archive_manyFolders/cpio_listing.txt.strp)
+run(test -s test_output/archive_manyFolders/test.err)
+[PASS] archive_suite::archive_manyFolders: (0.03s)
+[RUN ] archive_suite::archive_oneDirectory
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -a < tests/rsrc/archive_oneDirectory/ref.in > test_output/archive_oneDirectory/test.out 2> test_output/archive_oneDirectory/test.err)
+run(test -s test_output/archive_oneDirectory/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/archive_oneDirectory/ref.out.strp test_output/archive_oneDirectory/cpio_listing.txt.strp)
+run(test -s test_output/archive_oneDirectory/test.err)
+[PASS] archive_suite::archive_oneDirectory: (0.03s)
+[RUN ] archive_suite::archive_oneFile
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -a < tests/rsrc/archive_oneFile/ref.in > test_output/archive_oneFile/test.out 2> test_output/archive_oneFile/test.err)
+run(test -s test_output/archive_oneFile/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/archive_oneFile/ref.out.strp test_output/archive_oneFile/cpio_listing.txt.strp)
+1c1
+< -rw-r--r--   1 sys      daemon      14854 Nov 26  1974 usr/fort/f3o.a
+---
+> prw-r--r--   1 sys      daemon      14854 Nov 26  1974 usr/fort/f3o.a
+[----] tests/test_common.c:188: Assertion Failed
+[----]   
+[----]   The output was not what was expected (diff exited with status 1).
+[----]   
+[FAIL] archive_suite::archive_oneFile: (0.03s)
+[====] Running 11 tests from args_suite:
+[RUN ] args_suite::args_extract_multiple_inums
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x -i 64 92 < /dev/null > test_output/args_extract_multiple_inums/test.out 2> test_output/args_extract_multiple_inums/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_extract_multiple_inums/ref.out test_output/args_extract_multiple_inums/test.out)
+run(test -s test_output/args_extract_multiple_inums/test.err)
+[PASS] args_suite::args_extract_multiple_inums: (0.02s)
+[RUN ] args_suite::args_extract_multiple_paths
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x -n /etc/passwd /etc/passwd < /dev/null > test_output/args_extract_multiple_paths/test.out 2> test_output/args_extract_multiple_paths/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_extract_multiple_paths/ref.out test_output/args_extract_multiple_paths/test.out)
+run(test -s test_output/args_extract_multiple_paths/test.err)
+[PASS] args_suite::args_extract_multiple_paths: (0.02s)
+[RUN ] args_suite::args_extract_no_i_or_n
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x < /dev/null > test_output/args_extract_no_i_or_n/test.out 2> test_output/args_extract_no_i_or_n/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_extract_no_i_or_n/ref.out test_output/args_extract_no_i_or_n/test.out)
+run(test -s test_output/args_extract_no_i_or_n/test.err)
+[PASS] args_suite::args_extract_no_i_or_n: (0.02s)
+[RUN ] args_suite::args_invalid_file
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f invalid/file -r file < /dev/null > test_output/args_invalid_file/test.out 2> test_output/args_invalid_file/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_invalid_file/ref.out test_output/args_invalid_file/test.out)
+run(test -s test_output/args_invalid_file/test.err)
+[PASS] args_suite::args_invalid_file: (0.02s)
+[RUN ] args_suite::args_list_both_i_and_n
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l -i 72 -n /etc/passwd < /dev/null > test_output/args_list_both_i_and_n/test.out 2> test_output/args_list_both_i_and_n/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_list_both_i_and_n/ref.out test_output/args_list_both_i_and_n/test.out)
+run(test -s test_output/args_list_both_i_and_n/test.err)
+[PASS] args_suite::args_list_both_i_and_n: (0.02s)
+[RUN ] args_suite::args_list_multiple_inums
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l -i 64 92 < /dev/null > test_output/args_list_multiple_inums/test.out 2> test_output/args_list_multiple_inums/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_list_multiple_inums/ref.out test_output/args_list_multiple_inums/test.out)
+run(test -s test_output/args_list_multiple_inums/test.err)
+[PASS] args_suite::args_list_multiple_inums: (0.02s)
+[RUN ] args_suite::args_list_multiple_paths
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l -n /etc/ /usr/ < /dev/null > test_output/args_list_multiple_paths/test.out 2> test_output/args_list_multiple_paths/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_list_multiple_paths/ref.out test_output/args_list_multiple_paths/test.out)
+run(test -s test_output/args_list_multiple_paths/test.err)
+[PASS] args_suite::args_list_multiple_paths: (0.02s)
+[RUN ] args_suite::args_multiple_options
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -r /etc/passwd -p 72  < /dev/null > test_output/args_multiple_options/test.out 2> test_output/args_multiple_options/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_multiple_options/ref.out test_output/args_multiple_options/test.out)
+run(test -s test_output/args_multiple_options/test.err)
+[PASS] args_suite::args_multiple_options: (0.02s)
+[RUN ] args_suite::args_no_file_name
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f < /dev/null > test_output/args_no_file_name/test.out 2> test_output/args_no_file_name/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/args_no_file_name/ref.out test_output/args_no_file_name/test.out)
+run(test -s test_output/args_no_file_name/test.err)
+[PASS] args_suite::args_no_file_name: (0.02s)
+[RUN ] args_suite::empty_args
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero  < /dev/null > test_output/empty_args/test.out 2> test_output/empty_args/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/empty_args/ref.out test_output/empty_args/test.out)
+[PASS] args_suite::empty_args: (0.02s)
+[RUN ] args_suite::help_only
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -h < /dev/null > test_output/help_only/test.out 2> test_output/help_only/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/help_only/ref.out test_output/help_only/test.out)
+[PASS] args_suite::help_only: (0.02s)
+[====] Running 15 tests from consistency_suite:
+[RUN ] consistency_suite::consistency_bad_block_large_files
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-bad_block_large_files.img -c < /dev/null > test_output/consistency_bad_block_large_files/test.out 2> test_output/consistency_bad_block_large_files/test.err)
+run(grep 'BAD-BLOCK.*' test_output/consistency_bad_block_large_files/test.out | sort -u > test_output/consistency_bad_block_large_files/test.out.srt && grep 'BAD-BLOCK.*' tests/rsrc/consistency_bad_block_large_files/ref.out | sort -u > tests/rsrc/consistency_bad_block_large_files/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_bad_block_large_files/ref.out.srt test_output/consistency_bad_block_large_files/test.out.srt)
+[PASS] consistency_suite::consistency_bad_block_large_files: (0.03s)
+[RUN ] consistency_suite::consistency_bad_block_small_files
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-bad_block_small_files.img -c < /dev/null > test_output/consistency_bad_block_small_files/test.out 2> test_output/consistency_bad_block_small_files/test.err)
+run(grep 'BAD-BLOCK.*' test_output/consistency_bad_block_small_files/test.out | sort -u > test_output/consistency_bad_block_small_files/test.out.srt && grep 'BAD-BLOCK.*' tests/rsrc/consistency_bad_block_small_files/ref.out | sort -u > tests/rsrc/consistency_bad_block_small_files/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_bad_block_small_files/ref.out.srt test_output/consistency_bad_block_small_files/test.out.srt)
+[PASS] consistency_suite::consistency_bad_block_small_files: (0.03s)
+[RUN ] consistency_suite::consistency_bad_entry
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix-v5-boot-cons0.img -c < /dev/null > test_output/consistency_bad_entry/test.out 2> test_output/consistency_bad_entry/test.err)
+run(grep 'BAD-ENTRY.*' test_output/consistency_bad_entry/test.out | sort -u > test_output/consistency_bad_entry/test.out.srt && grep 'BAD-ENTRY.*' tests/rsrc/consistency_bad_entry/ref.out | sort -u > tests/rsrc/consistency_bad_entry/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_bad_entry/ref.out.srt test_output/consistency_bad_entry/test.out.srt)
+run(test -s test_output/consistency_bad_entry/test.err)
+[PASS] consistency_suite::consistency_bad_entry: (0.03s)
+[RUN ] consistency_suite::consistency_bad_free_blocks
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-bad_free_blocks.img -c < /dev/null > test_output/consistency_bad_free_blocks/test.out 2> test_output/consistency_bad_free_blocks/test.err)
+run(grep 'BAD-FREE.*' test_output/consistency_bad_free_blocks/test.out | sort -u > test_output/consistency_bad_free_blocks/test.out.srt && grep 'BAD-FREE.*' tests/rsrc/consistency_bad_free_blocks/ref.out | sort -u > tests/rsrc/consistency_bad_free_blocks/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_bad_free_blocks/ref.out.srt test_output/consistency_bad_free_blocks/test.out.srt)
+[PASS] consistency_suite::consistency_bad_free_blocks: (0.03s)
+[RUN ] consistency_suite::consistency_bad_link_count
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix-v5-boot-cons1.img -c < /dev/null > test_output/consistency_bad_link_count/test.out 2> test_output/consistency_bad_link_count/test.err)
+run(grep 'BAD-LINK-COUNT.*' test_output/consistency_bad_link_count/test.out | sort -u > test_output/consistency_bad_link_count/test.out.srt && grep 'BAD-LINK-COUNT.*' tests/rsrc/consistency_bad_link_count/ref.out | sort -u > tests/rsrc/consistency_bad_link_count/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_bad_link_count/ref.out.srt test_output/consistency_bad_link_count/test.out.srt)
+run(test -s test_output/consistency_bad_link_count/test.err)
+[PASS] consistency_suite::consistency_bad_link_count: (0.03s)
+[RUN ] consistency_suite::consistency_dangling_inode
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-dangling_inode.img -c < /dev/null > test_output/consistency_dangling_inode/test.out 2> test_output/consistency_dangling_inode/test.err)
+run(grep 'DANGLING.*' test_output/consistency_dangling_inode/test.out | sort -u > test_output/consistency_dangling_inode/test.out.srt && grep 'DANGLING.*' tests/rsrc/consistency_dangling_inode/ref.out | sort -u > tests/rsrc/consistency_dangling_inode/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_dangling_inode/ref.out.srt test_output/consistency_dangling_inode/test.out.srt)
+[PASS] consistency_suite::consistency_dangling_inode: (0.03s)
+[RUN ] consistency_suite::consistency_duplicate_block_different_inodes_large_files
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-duplicate_block_different_inodes_large_files.img -c < /dev/null > test_output/consistency_duplicate_block_different_inodes_large_files/test.out 2> test_output/consistency_duplicate_block_different_inodes_large_files/test.err)
+run(grep 'DUPLICATE.*' test_output/consistency_duplicate_block_different_inodes_large_files/test.out | sort -u > test_output/consistency_duplicate_block_different_inodes_large_files/test.out.srt && grep 'DUPLICATE.*' tests/rsrc/consistency_duplicate_block_different_inodes_large_files/ref.out | sort -u > tests/rsrc/consistency_duplicate_block_different_inodes_large_files/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_duplicate_block_different_inodes_large_files/ref.out.srt test_output/consistency_duplicate_block_different_inodes_large_files/test.out.srt)
+[PASS] consistency_suite::consistency_duplicate_block_different_inodes_large_files: (0.03s)
+[RUN ] consistency_suite::consistency_duplicate_block_different_inodes_small_files
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-duplicate_block_different_inodes_small_files.img -c < /dev/null > test_output/consistency_duplicate_block_different_inodes_small_files/test.out 2> test_output/consistency_duplicate_block_different_inodes_small_files/test.err)
+run(grep 'DUPLICATE.*' test_output/consistency_duplicate_block_different_inodes_small_files/test.out | sort -u > test_output/consistency_duplicate_block_different_inodes_small_files/test.out.srt && grep 'DUPLICATE.*' tests/rsrc/consistency_duplicate_block_different_inodes_small_files/ref.out | sort -u > tests/rsrc/consistency_duplicate_block_different_inodes_small_files/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_duplicate_block_different_inodes_small_files/ref.out.srt test_output/consistency_duplicate_block_different_inodes_small_files/test.out.srt)
+[PASS] consistency_suite::consistency_duplicate_block_different_inodes_small_files: (0.03s)
+[RUN ] consistency_suite::consistency_duplicate_block_same_file
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-duplicate_block_same_file.img -c < /dev/null > test_output/consistency_duplicate_block_same_file/test.out 2> test_output/consistency_duplicate_block_same_file/test.err)
+run(grep 'DUPLICATE.*' test_output/consistency_duplicate_block_same_file/test.out | sort -u > test_output/consistency_duplicate_block_same_file/test.out.srt && grep 'DUPLICATE.*' tests/rsrc/consistency_duplicate_block_same_file/ref.out | sort -u > tests/rsrc/consistency_duplicate_block_same_file/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_duplicate_block_same_file/ref.out.srt test_output/consistency_duplicate_block_same_file/test.out.srt)
+1,6d0
+< DUPLICATE 1211
+< DUPLICATE 1298
+< DUPLICATE 321
+< DUPLICATE 422
+< DUPLICATE 556
+< DUPLICATE 643
+[----] tests/test_common.c:231: Assertion Failed
+[----]   
+[----]   The output was not what was expected (diff exited with status 1).
+[----]   
+[FAIL] consistency_suite::consistency_duplicate_block_same_file: (0.03s)
+[RUN ] consistency_suite::consistency_lost_block
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-lost_block.img -c < /dev/null > test_output/consistency_lost_block/test.out 2> test_output/consistency_lost_block/test.err)
+run(grep 'LOST-BLOCK.*' test_output/consistency_lost_block/test.out | sort -u > test_output/consistency_lost_block/test.out.srt && grep 'LOST-BLOCK.*' tests/rsrc/consistency_lost_block/ref.out | sort -u > tests/rsrc/consistency_lost_block/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_lost_block/ref.out.srt test_output/consistency_lost_block/test.out.srt)
+[PASS] consistency_suite::consistency_lost_block: (0.03s)
+[RUN ] consistency_suite::consistency_lost_inode
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix-v5-boot-cons3.img -c < /dev/null > test_output/consistency_lost_inode/test.out 2> test_output/consistency_lost_inode/test.err)
+run(grep 'LOST-INODE.*' test_output/consistency_lost_inode/test.out | sort -u > test_output/consistency_lost_inode/test.out.srt && grep 'LOST-INODE.*' tests/rsrc/consistency_lost_inode/ref.out | sort -u > tests/rsrc/consistency_lost_inode/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_lost_inode/ref.out.srt test_output/consistency_lost_inode/test.out.srt)
+run(test -s test_output/consistency_lost_inode/test.err)
+[PASS] consistency_suite::consistency_lost_inode: (0.03s)
+[RUN ] consistency_suite::consistency_mixed_errors
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix-v5-boot-cons4.img -c < /dev/null > test_output/consistency_mixed_errors/test.out 2> test_output/consistency_mixed_errors/test.err)
+run(grep '(BAD-ENTRY.*|BAD-LINK-COUNT.*|MULTI-PARENT.*|LOST-INODE.*)' test_output/consistency_mixed_errors/test.out | sort -u > test_output/consistency_mixed_errors/test.out.srt && grep '(BAD-ENTRY.*|BAD-LINK-COUNT.*|MULTI-PARENT.*|LOST-INODE.*)' tests/rsrc/consistency_mixed_errors/ref.out | sort -u > tests/rsrc/consistency_mixed_errors/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_mixed_errors/ref.out.srt test_output/consistency_mixed_errors/test.out.srt)
+run(test -s test_output/consistency_mixed_errors/test.err)
+[PASS] consistency_suite::consistency_mixed_errors: (0.03s)
+[RUN ] consistency_suite::consistency_multi_parent
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix-v5-boot-cons2.img -c < /dev/null > test_output/consistency_multi_parent/test.out 2> test_output/consistency_multi_parent/test.err)
+run(grep 'MULTI-PARENT.*' test_output/consistency_multi_parent/test.out | sort -u > test_output/consistency_multi_parent/test.out.srt && grep 'MULTI-PARENT.*' tests/rsrc/consistency_multi_parent/ref.out | sort -u > tests/rsrc/consistency_multi_parent/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_multi_parent/ref.out.srt test_output/consistency_multi_parent/test.out.srt)
+run(test -s test_output/consistency_multi_parent/test.err)
+[PASS] consistency_suite::consistency_multi_parent: (0.03s)
+[RUN ] consistency_suite::consistency_no_dotdot
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f tests/temp/unix2-v6-rk-no_dotdot.img -c < /dev/null > test_output/consistency_no_dotdot/test.out 2> test_output/consistency_no_dotdot/test.err)
+run(grep 'BAD-DOTS.*' test_output/consistency_no_dotdot/test.out | sort -u > test_output/consistency_no_dotdot/test.out.srt && grep 'BAD-DOTS.*' tests/rsrc/consistency_no_dotdot/ref.out | sort -u > tests/rsrc/consistency_no_dotdot/ref.out.srt && diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/consistency_no_dotdot/ref.out.srt test_output/consistency_no_dotdot/test.out.srt)
+[PASS] consistency_suite::consistency_no_dotdot: (0.03s)
+[RUN ] consistency_suite::consistency_no_errors
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -c < /dev/null > test_output/consistency_no_errors/test.out 2> test_output/consistency_no_errors/test.err)
+[----] tests/test_common.c:132: Assertion Failed
+[----]   
+[----]   The program did not exit with the expected status (expected 0x0, was 0x1).
+[----]   
+[FAIL] consistency_suite::consistency_no_errors: (0.02s)
+[====] Running 4 tests from extract_suite:
+[RUN ] extract_suite::extract_etc_passwd
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x /etc/passwd -n < /dev/null > test_output/extract_etc_passwd/test.out 2> test_output/extract_etc_passwd/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_etc_passwd/ref.out test_output/extract_etc_passwd/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_etc_passwd/ref.err test_output/extract_etc_passwd/test.err)
+[PASS] extract_suite::extract_etc_passwd: (0.02s)
+[RUN ] extract_suite::extract_usr_source_s1_ls
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x /usr/source/s1/ls.c -n < /dev/null > test_output/extract_usr_source_s1_ls/test.out 2> test_output/extract_usr_source_s1_ls/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_source_s1_ls/ref.out test_output/extract_usr_source_s1_ls/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_source_s1_ls/ref.err test_output/extract_usr_source_s1_ls/test.err)
+[PASS] extract_suite::extract_usr_source_s1_ls: (0.02s)
+[RUN ] extract_suite::extract_usr_source_s2_sort
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x /usr/source/s2/sort.c -n < /dev/null > test_output/extract_usr_source_s2_sort/test.out 2> test_output/extract_usr_source_s2_sort/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_source_s2_sort/ref.out test_output/extract_usr_source_s2_sort/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_source_s2_sort/ref.err test_output/extract_usr_source_s2_sort/test.err)
+[PASS] extract_suite::extract_usr_source_s2_sort: (0.02s)
+[RUN ] extract_suite::extract_usr_sys_ken_text
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -x /usr/sys/ken/text.c -n < /dev/null > test_output/extract_usr_sys_ken_text/test.out 2> test_output/extract_usr_sys_ken_text/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_sys_ken_text/ref.out test_output/extract_usr_sys_ken_text/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/extract_usr_sys_ken_text/ref.err test_output/extract_usr_sys_ken_text/test.err)
+[PASS] extract_suite::extract_usr_sys_ken_text: (0.02s)
+[====] Running 6 tests from list_suite:
+[RUN ] list_suite::list_non_dir_inode
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l 456 -i < /dev/null > test_output/list_non_dir_inode/test.out 2> test_output/list_non_dir_inode/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_non_dir_inode/ref.out test_output/list_non_dir_inode/test.out)
+[PASS] list_suite::list_non_dir_inode: (0.02s)
+[RUN ] list_suite::list_non_dir_path
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l /usr/sys/ken/alloc.c -p < /dev/null > test_output/list_non_dir_path/test.out 2> test_output/list_non_dir_path/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_non_dir_path/ref.out test_output/list_non_dir_path/test.out)
+[PASS] list_suite::list_non_dir_path: (0.02s)
+[RUN ] list_suite::list_non_exs_path
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l /usr/local -n < /dev/null > test_output/list_non_exs_path/test.out 2> test_output/list_non_exs_path/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_non_exs_path/ref.out test_output/list_non_exs_path/test.out)
+[PASS] list_suite::list_non_exs_path: (0.02s)
+[RUN ] list_suite::list_non_int_inode
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l /45asd -i < /dev/null > test_output/list_non_int_inode/test.out 2> test_output/list_non_int_inode/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_non_int_inode/ref.out test_output/list_non_int_inode/test.out)
+[PASS] list_suite::list_non_int_inode: (0.02s)
+[RUN ] list_suite::list_usr_sys
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l /usr/sys -n < /dev/null > test_output/list_usr_sys/test.out 2> test_output/list_usr_sys/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_usr_sys/ref.out test_output/list_usr_sys/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_usr_sys/ref.err test_output/list_usr_sys/test.err)
+[PASS] list_suite::list_usr_sys: (0.02s)
+[RUN ] list_suite::list_usr_sys_ken_inode
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -l 490 -i < /dev/null > test_output/list_usr_sys_ken_inode/test.out 2> test_output/list_usr_sys_ken_inode/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_usr_sys_ken_inode/ref.out test_output/list_usr_sys_ken_inode/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/list_usr_sys_ken_inode/ref.err test_output/list_usr_sys_ken_inode/test.err)
+[PASS] list_suite::list_usr_sys_ken_inode: (0.02s)
+[====] Running 4 tests from path_suite:
+[RUN ] path_suite::path_node_out_of_range
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 0 < /dev/null > test_output/path_node_out_of_range/test.out 2> test_output/path_node_out_of_range/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_node_out_of_range/ref.out test_output/path_node_out_of_range/test.out)
+run(test -s test_output/path_node_out_of_range/test.err)
+[PASS] path_suite::path_node_out_of_range: (0.02s)
+[RUN ] path_suite::path_not_directory
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 72 < /dev/null > test_output/path_not_directory/test.out 2> test_output/path_not_directory/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_not_directory/ref.out test_output/path_not_directory/test.out)
+run(test -s test_output/path_not_directory/test.err)
+[PASS] path_suite::path_not_directory: (0.02s)
+[RUN ] path_suite::path_valid_node
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 64 < /dev/null > test_output/path_valid_node/test.out 2> test_output/path_valid_node/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_valid_node/ref.out test_output/path_valid_node/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_valid_node/ref.err test_output/path_valid_node/test.err)
+[PASS] path_suite::path_valid_node: (0.02s)
+[RUN ] path_suite::path_valid_node_2
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 196 < /dev/null > test_output/path_valid_node_2/test.out 2> test_output/path_valid_node_2/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_valid_node_2/ref.out test_output/path_valid_node_2/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/path_valid_node_2/ref.err test_output/path_valid_node_2/test.err)
+[PASS] path_suite::path_valid_node_2: (0.02s)
+[====] Running 8 tests from resolve_suite:
+[RUN ] resolve_suite::canonical_path_465
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 465 < /dev/null > test_output/canonical_path_465/test.out 2> test_output/canonical_path_465/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/canonical_path_465/ref.out test_output/canonical_path_465/test.out)
+run(test -s test_output/canonical_path_465/test.err)
+[PASS] resolve_suite::canonical_path_465: (0.02s)
+[RUN ] resolve_suite::canonical_path_out_of_range
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -p 2000 < /dev/null > test_output/canonical_path_out_of_range/test.out 2> test_output/canonical_path_out_of_range/test.err)
+run(test -s test_output/canonical_path_out_of_range/test.out)
+run(test -s test_output/canonical_path_out_of_range/test.err)
+[PASS] resolve_suite::canonical_path_out_of_range: (0.02s)
+[RUN ] resolve_suite::resolve_non_canonical_1
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix2-v6-rk.img -r /fort/../fort/fx/fx1.s < /dev/null > test_output/resolve_non_canonical_1/test.out 2> test_output/resolve_non_canonical_1/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/resolve_non_canonical_1/ref.out test_output/resolve_non_canonical_1/test.out)
+run(test -s tests/rsrc/resolve_non_canonical_1/ref.err)
+[PASS] resolve_suite::resolve_non_canonical_1: (0.02s)
+[RUN ] resolve_suite::resolve_non_canonical_2
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix2-v6-rk.img -r //fort/fx////fx1.s < /dev/null > test_output/resolve_non_canonical_2/test.out 2> test_output/resolve_non_canonical_2/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/resolve_non_canonical_2/ref.out test_output/resolve_non_canonical_2/test.out)
+run(test -s tests/rsrc/resolve_non_canonical_2/ref.err)
+[PASS] resolve_suite::resolve_non_canonical_2: (0.02s)
+[RUN ] resolve_suite::resolve_non_existent_file
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -r /usr/source/s1/db.s < /dev/null > test_output/resolve_non_existent_file/test.out 2> test_output/resolve_non_existent_file/test.err)
+run(test -s tests/rsrc/resolve_non_existent_file/ref.out)
+run(test -s tests/rsrc/resolve_non_existent_file/ref.err)
+[PASS] resolve_suite::resolve_non_existent_file: (0.02s)
+[RUN ] resolve_suite::resolve_non_existent_path
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -r /usr/source/s/ < /dev/null > test_output/resolve_non_existent_path/test.out 2> test_output/resolve_non_existent_path/test.err)
+run(test -s tests/rsrc/resolve_non_existent_path/ref.out)
+run(test -s tests/rsrc/resolve_non_existent_path/ref.err)
+[PASS] resolve_suite::resolve_non_existent_path: (0.02s)
+[RUN ] resolve_suite::resolve_root
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix2-v6-rk.img -r /. < /dev/null > test_output/resolve_root/test.out 2> test_output/resolve_root/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/resolve_root/ref.out test_output/resolve_root/test.out)
+run(test -s tests/rsrc/resolve_root/ref.err)
+[PASS] resolve_suite::resolve_root: (0.02s)
+[RUN ] resolve_suite::resolve_usr_sys_ken
+run(ulimit -t 10; ulimit -f 2000; bin/dosiero -f rsrc/unix-v5-boot.img -r /usr/sys/ken/ < /dev/null > test_output/resolve_usr_sys_ken/test.out 2> test_output/resolve_usr_sys_ken/test.err)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/resolve_usr_sys_ken/ref.out test_output/resolve_usr_sys_ken/test.out)
+run(diff --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-blank-lines tests/rsrc/resolve_usr_sys_ken/ref.err test_output/resolve_usr_sys_ken/test.err)
+[PASS] resolve_suite::resolve_usr_sys_ken: (0.02s)
+start global teardown POST_ALL pid=959959
+finish global teardown POST_ALL pid=959959
+[----] Writing xml report in `crit.xml`.
+[====] Synthesis: Tested: 53 | Passing: 49 | Failing: 4 | Crashing: 0 

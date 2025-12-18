@@ -1,0 +1,5 @@
+-rw-r--r--   1 sys      daemon       3855 Nov 26  1974 /usr/sys/ken/alloc.c
+-rw-r--r--   1 sys      daemon       1011 Nov 26  1974 /usr/source/s4/putc.s
+-rw-r--r--   1 sys      daemon       2390 Nov 26  1974 /usr/source/s3/atan.s
+-rw-r--r--   1 sys      daemon       1735 Nov 26  1974 /usr/c/c2h.c
+-rw-rw-rw-   1 sys      daemon        294 Nov 26  1974 /usr/games/ttt.k

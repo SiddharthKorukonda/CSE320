@@ -1,0 +1,2 @@
+bin/dosiero: option requires an argument -- 'f'
+Disk image file must be specified with -f

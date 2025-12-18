@@ -1,0 +1,40 @@
+Graded Commit:c83114451e5414b3531d27737235b651bf40045d
+
+TEST NAME, POINTS,OUT OF
+account_suite/account_balance,1,1,
+account_suite/account_balance_persist,1,1,
+account_suite/account_inventory,1,1,
+account_suite/account_inventory_persist,1,1,
+client_registry_suite/basic_one_registry,1,1,
+client_registry_suite/basic_one_registry_premature,1,1,
+client_registry_suite/basic_two_registries,1,1,
+client_registry_suite/many_threads_one_registry,1,1,
+client_registry_suite/many_threads_one_registry_premature,1,1,
+exchange_suite/init_exchange,1,1,
+exchange_suite/no_trade,1,1,
+exchange_suite/post_buy,1,1,
+exchange_suite/post_sell,1,1,
+exchange_suite/random_trade_test,1,1,
+exchange_suite/self_trade,1,1,
+protocol_suite/recv_empty,1,1,
+protocol_suite/recv_error,1,1,
+protocol_suite/recv_no_payload,1,1,
+protocol_suite/recv_short_header,1,1,
+protocol_suite/recv_short_payload,1,1,
+protocol_suite/recv_with_payload,1,1,
+protocol_suite/send_error,1,1,
+protocol_suite/send_no_payload,0,1,1 assertion(s) failed.: tests/protocol_test.c:35: Packet sent did not match expected
+protocol_suite/send_with_payload,0,1,1 assertion(s) failed.: tests/protocol_test.c:66: Packet sent did not match expected
+server_suite/00_start_server,0,1,
+server_suite/01_connect_disconnect,0,1,
+server_suite/02_login,0,1,
+server_suite/03_login_status,0,1,
+server_suite/04_login_buy,0,1,
+server_suite/05_login_sell,0,1,
+trader_suite/login_logout_stress,1,1,
+trader_suite/trader_broadcast,0,1,1 assertion(s) failed.: tests/trader_test.c:208: Packet sent did not match expected
+trader_suite/trader_login_logout,1,1,
+trader_suite/trader_send_ack,1,1,
+trader_suite/trader_send_nack,1,1,
+trader_suite/trader_send_packet,0,1,1 assertion(s) failed.: tests/trader_test.c:140: Packet sent did not match expected
+total,26,36

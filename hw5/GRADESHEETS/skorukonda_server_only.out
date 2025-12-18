@@ -1,0 +1,63 @@
+Graded Commit:c83114451e5414b3531d27737235b651bf40045d
+
+
+[----] Criterion v2.4.2
+[====] Running 4 tests from account_suite:
+[SKIP] account_suite::account_balance: Test is disabled
+[SKIP] account_suite::account_balance_persist: Test is disabled
+[SKIP] account_suite::account_inventory: Test is disabled
+[SKIP] account_suite::account_inventory_persist: Test is disabled
+[====] Running 5 tests from client_registry_suite:
+[SKIP] client_registry_suite::basic_one_registry: Test is disabled
+[SKIP] client_registry_suite::basic_one_registry_premature: Test is disabled
+[SKIP] client_registry_suite::basic_two_registries: Test is disabled
+[SKIP] client_registry_suite::many_threads_one_registry: Test is disabled
+[SKIP] client_registry_suite::many_threads_one_registry_premature: Test is disabled
+[====] Running 6 tests from exchange_suite:
+[SKIP] exchange_suite::init_exchange: Test is disabled
+[SKIP] exchange_suite::no_trade: Test is disabled
+[SKIP] exchange_suite::post_buy: Test is disabled
+[SKIP] exchange_suite::post_sell: Test is disabled
+[SKIP] exchange_suite::random_trade_test: Test is disabled
+[SKIP] exchange_suite::self_trade: Test is disabled
+[====] Running 9 tests from protocol_suite:
+[SKIP] protocol_suite::recv_empty: Test is disabled
+[SKIP] protocol_suite::recv_error: Test is disabled
+[SKIP] protocol_suite::recv_no_payload: Test is disabled
+[SKIP] protocol_suite::recv_short_header: Test is disabled
+[SKIP] protocol_suite::recv_short_payload: Test is disabled
+[SKIP] protocol_suite::recv_with_payload: Test is disabled
+[SKIP] protocol_suite::send_error: Test is disabled
+[SKIP] protocol_suite::send_no_payload: Test is disabled
+[SKIP] protocol_suite::send_with_payload: Test is disabled
+[====] Running 6 tests from server_suite:
+[====] Running 6 tests from trader_suite:
+[SKIP] trader_suite::login_logout_stress: Test is disabled
+[SKIP] trader_suite::trader_broadcast: Test is disabled
+[SKIP] trader_suite::trader_login_logout: Test is disabled
+[SKIP] trader_suite::trader_send_ack: Test is disabled
+[SKIP] trader_suite::trader_send_nack: Test is disabled
+[SKIP] trader_suite::trader_send_packet: Test is disabled
+[RUN ] server_suite::00_start_server
+[RUN ] server_suite::01_connect_disconnect
+[RUN ] server_suite::02_login
+[RUN ] server_suite::04_login_buy
+[RUN ] server_suite::03_login_status
+server_suite/00_start_server
+[RUN ] server_suite::05_login_sell
+Starting server...pid = 1087681
+EOF on stdin
+[PASS] server_suite::03_login_status: (0.18s)
+EOF on stdin
+Connected to server localhost:9999
+[PASS] server_suite::02_login: (0.02s)
+[PASS] server_suite::01_connect_disconnect: (0.01s)
+EOF on stdin
+[PASS] server_suite::04_login_buy: (0.23s)
+[FAIL] server_suite::05_login_sell: Timed out. (5.00s)
+Sending SIGHUP to server pid 1087681
+proto_recv_packet: Input/output error
+Server wait() returned = 0x0
+[PASS] server_suite::00_start_server: (25.03s)
+[----] Writing xml report in `crit.xml`.
+[====] Synthesis: Tested: 6 | Passing: 5 | Failing: 1 | Crashing: 0 

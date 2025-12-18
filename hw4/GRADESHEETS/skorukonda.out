@@ -1,0 +1,253 @@
+Graded Commit:1c4929b020ded73591c4c60d3aee4801281baef5
+
+
+[----] Criterion v2.4.0
+[====] Running 4 tests from display_suite:
+[RUN ] display_suite::display_dont_ack_move
+[display_dont_ack_move] Setting up mock pipe: /tmp/mock_226606_display_dont_ack_move_0.pipe
+[display_dont_ack_move] mkfifo: /tmp/mock_226606_display_dont_ack_move_0.pipe
+[display_dont_ack_move] Setting up mock pipe: /tmp/mock_226606_display_dont_ack_move_1.pipe
+[display_dont_ack_move] mkfifo: /tmp/mock_226606_display_dont_ack_move_1.pipe
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck -w -a 1 < /dev/null > test_output/display_dont_ack_move/test.out 2> test_output/display_dont_ack_move/test.err)
+[PASS] display_suite::display_dont_ack_move: (3.02s)
+[RUN ] display_suite::display_dont_ack_start
+[display_dont_ack_start] Setting up mock pipe: /tmp/mock_226620_display_dont_ack_start_0.pipe
+[display_dont_ack_start] mkfifo: /tmp/mock_226620_display_dont_ack_start_0.pipe
+[display_dont_ack_start] Setting up mock pipe: /tmp/mock_226620_display_dont_ack_start_1.pipe
+[display_dont_ack_start] mkfifo: /tmp/mock_226620_display_dont_ack_start_1.pipe
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck -b -a 1 < /dev/null > test_output/display_dont_ack_start/test.out 2> test_output/display_dont_ack_start/test.err)
+[PASS] display_suite::display_dont_ack_start: (3.02s)
+[RUN ] display_suite::display_expect_move
+[display_expect_move] Setting up mock pipe: /tmp/mock_226635_display_expect_move_0.pipe
+[display_expect_move] mkfifo: /tmp/mock_226635_display_expect_move_0.pipe
+[display_expect_move] Setting up mock pipe: /tmp/mock_226635_display_expect_move_1.pipe
+[display_expect_move] mkfifo: /tmp/mock_226635_display_expect_move_1.pipe
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck -b -a 2 < /dev/null > test_output/display_expect_move/test.out 2> test_output/display_expect_move/test.err)
+[PASS] display_suite::display_expect_move: (0.02s)
+[RUN ] display_suite::display_stress_test
+[display_stress_test] Setting up mock pipe: /tmp/mock_226649_display_stress_test_0.pipe
+[display_stress_test] mkfifo: /tmp/mock_226649_display_stress_test_0.pipe
+[display_stress_test] Setting up mock pipe: /tmp/mock_226649_display_stress_test_1.pipe
+[display_stress_test] mkfifo: /tmp/mock_226649_display_stress_test_1.pipe
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck  < /dev/null > test_output/display_stress_test/test.out 2> test_output/display_stress_test/test.err)
+[display_stress_test] (1/1000) White to move
+[display_stress_test] (1/1000) Black to move
+[display_stress_test] (101/1000) White to move
+[display_stress_test] (101/1000) Black to move
+[----] tests/display_tests.c:146: Assertion Failed
+[----]   
+[----]   (146/1000) Main process did not request a move.
+[----]   
+[FAIL] display_suite::display_stress_test: (3.02s)
+[====] Running 5 tests from engine_suite:
+[RUN ] engine_suite::engine_acknowledge
+[PASS] engine_suite::engine_acknowledge: (0.00s)
+[RUN ] engine_suite::engine_move_accept
+[PASS] engine_suite::engine_move_accept: (0.00s)
+[RUN ] engine_suite::engine_move_generate
+[PASS] engine_suite::engine_move_generate: (0.00s)
+[RUN ] engine_suite::engine_move_stress
+[PASS] engine_suite::engine_move_stress: (0.20s)
+[RUN ] engine_suite::engine_think_opponent_turn
+[PASS] engine_suite::engine_think_opponent_turn: (1.00s)
+[====] Running 2 tests from file_suite:
+[RUN ] file_suite::test_input_flag
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck -d -i test_output/test_input_flag/init_game.txt < test_output/test_input_flag/ref.in > test_output/test_input_flag/test.out 2> test_output/test_input_flag/test.err)
+[----] tests/fileIO_tests.c:107: Assertion Failed
+[----]   
+[----]   The final board state in stdout did not match the expected ASCII output.
+[----]   Expected to find:
+[----]           I - - - - - B B B B
+[----]          H - - - - - - B - B
+[----]         G - - - - - - - B -
+[----]        F - - - - - B B - B
+[----]       E - - - - - - - - -
+[----]      D W - - W - - - - -
+[----]     C W W - W - - - - -
+[----]    B W W - - - - - - -
+[----]   A W W W - - - - - -
+[----]    1 2 3 4 5 6 7 8 9
+[----]   
+[FAIL] file_suite::test_input_flag: (0.02s)
+[RUN ] file_suite::test_output_flag
+run(ulimit -f 2000; timeout -k 1s 3s bin/ccheck -d -o test_output/test_output_flag/transcript.out < test_output/test_output_flag/ref.in > test_output/test_output_flag/test.out 2> test_output/test_output_flag/test.err)
+[PASS] file_suite::test_output_flag: (3.02s)
+[====] Running 6 tests from handler_suite:
+[RUN ] handler_suite::handler_kill_engine
+Using X Window System display.
+Running: pgrep -P 226718 > test_output/handler_kill_engine/ccheck_child_pids.out
+Identified engine PID: 226720
+The game is over...White has won
+(CTRL-C to exit)
+Running: pgrep -F test_output/handler_kill_engine/ccheck_child_pids.out > test_output/handler_kill_engine/ccheck_undead_pids.out
+[PASS] handler_suite::handler_kill_engine: (1.03s)
+Running clean up of undead processes...
+[RUN ] handler_suite::handler_multiple_signals
+Using X Window System display.
+Running: pgrep -P 226736 > test_output/handler_multiple_signals/ccheck_child_pids.out
+[FAIL] handler_suite::handler_multiple_signals: Timed out. (15.01s)
+[RUN ] handler_suite::handler_sigchld
+Using X Window System display.
+Running: pgrep -P 226751 > test_output/handler_sigchld/ccheck_child_pids.out
+The game is over...White has won
+(CTRL-C to exit)
+[FAIL] handler_suite::handler_sigchld: Timed out. (15.01s)
+[RUN ] handler_suite::handler_sighup
+Using X Window System display.
+Running: pgrep -P 226766 > test_output/handler_sighup/ccheck_child_pids.out
+[FAIL] handler_suite::handler_sighup: Timed out. (15.01s)
+[RUN ] handler_suite::handler_sigint
+Using X Window System display.
+Running: pgrep -P 226781 > test_output/handler_sigint/ccheck_child_pids.out
+[FAIL] handler_suite::handler_sigint: Timed out. (15.01s)
+[RUN ] handler_suite::handler_sigpipe
+Using X Window System display.
+Running: pgrep -P 226796 > test_output/handler_sigpipe/ccheck_child_pids.out
+[FAIL] handler_suite::handler_sigpipe: Timed out. (15.01s)
+[====] Running 2 tests from timing_suite:
+[RUN ] timing_suite::timing_benchmark
+[timing_benchmark] Setting up mock pipe: /tmp/mock_226805_timing_benchmark_0.pipe
+[timing_benchmark] mkfifo: /tmp/mock_226805_timing_benchmark_0.pipe
+[timing_benchmark] Setting up mock pipe: /tmp/mock_226805_timing_benchmark_1.pipe
+[timing_benchmark] mkfifo: /tmp/mock_226805_timing_benchmark_1.pipe
+run(ulimit -f 2000; timeout -k 3s 27s bin/ccheck -b -a 0 < /dev/null > test_output/timing_benchmark/test.out 2> test_output/timing_benchmark/test.err)
+[timing_benchmark] (1/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (1/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (2/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (2/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (3/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (3/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (4/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (4/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (5/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (5/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (6/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (6/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (7/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (7/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (8/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (8/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (9/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (9/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (10/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (10/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (11/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (11/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (12/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (12/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (13/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (13/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (14/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (14/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (15/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (15/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (16/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (16/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (17/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (17/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (18/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (18/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (19/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (19/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (20/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (20/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (21/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (21/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (22/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (22/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (23/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (23/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (24/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (24/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (25/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (25/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (26/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (26/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (27/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (27/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (28/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (28/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (29/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (29/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (30/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (30/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (31/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (31/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (32/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (32/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (33/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (33/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (34/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (34/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (35/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (35/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (36/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (36/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (37/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (37/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (38/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (38/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (39/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (39/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (40/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (40/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (41/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (41/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (42/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (42/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (43/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (43/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (44/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (44/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (45/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (45/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (46/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (46/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (47/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (47/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (48/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (48/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (49/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (49/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] (50/50) Waiting for white to move (forked child engine)
+[timing_benchmark] (50/50) Waiting for black to move (forked child ccheck)
+[timing_benchmark] Elapsed time for 50 moves: 4.000000 seconds
+[PASS] timing_suite::timing_benchmark: (4.05s)
+[RUN ] timing_suite::timing_delay_match
+[timing_delay_match] Setting up mock pipe: /tmp/mock_226821_timing_delay_match_0.pipe
+[timing_delay_match] mkfifo: /tmp/mock_226821_timing_delay_match_0.pipe
+[timing_delay_match] Setting up mock pipe: /tmp/mock_226821_timing_delay_match_1.pipe
+[timing_delay_match] mkfifo: /tmp/mock_226821_timing_delay_match_1.pipe
+run(ulimit -f 2000; timeout -k 3s 27s bin/ccheck -b -a 1 < /dev/null > test_output/timing_delay_match/test.out 2> test_output/timing_delay_match/test.err)
+[timing_delay_match] Elapsed time for 20 moves: 7.000000 seconds
+[PASS] timing_suite::timing_delay_match: (7.62s)
+[====] Running 2 tests from tournament_suite:
+[RUN ] tournament_suite::tournament_one_turn
+exec(ulimit -f 2000; timeout -k 2s 10s bin/ccheck -b -d -a 2 -t 2> test_output/tournament_one_turn/test.err)
+[PASS] tournament_suite::tournament_one_turn: (0.01s)
+[RUN ] tournament_suite::tournament_stress_test
+exec(ulimit -f 2000; timeout -k 2s 10s bin/ccheck -w -d -a 1 -t 2> test_output/tournament_stress_test/test.err)
+exec(ulimit -f 2000; timeout -k 2s 10s bin/ccheck -b -d -a 1 -t 2> test_output/tournament_stress_test/test.err)
+[tournament_stress_test] Turn 1: Getting white move...
+[tournament_stress_test] Turn 1: Sending white move to black...
+[tournament_stress_test] Turn 1: Getting black move...
+[tournament_stress_test] Turn 1: Sending black move to white...
+[tournament_stress_test] Turn 2: Getting white move...
+[tournament_stress_test] Turn 2: Sending white move to black...
+[tournament_stress_test] Turn 2: Getting black move...
+[tournament_stress_test] Turn 2: Sending black move to white...
+[tournament_stress_test] Turn 3: Getting white move...
+[tournament_stress_test] Turn 3: Sending white move to black...
+[tournament_stress_test] Turn 3: Getting black move...
+[tournament_stress_test] Turn 3: Sending black move to white...
+[tournament_stress_test] Turn 4: Getting white move...
+[tournament_stress_test] Turn 4: Sending white move to black...
+[tournament_stress_test] Turn 4: Getting black move...
+[tournament_stress_test] Turn 4: Sending black move to white...
+[tournament_stress_test] Turn 5: Getting white move...
+[tournament_stress_test] Turn 5: Sending white move to black...
+[tournament_stress_test] Turn 5: Getting black move...
+[tournament_stress_test] Turn 5: Sending black move to white...
+[PASS] tournament_suite::tournament_stress_test: (0.05s)
+[----] Writing xml report in `crit.xml`.
+[====] Synthesis: Tested: 21 | Passing: 14 | Failing: 7 | Crashing: 0 

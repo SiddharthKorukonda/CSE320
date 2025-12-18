@@ -1,0 +1,36 @@
+Graded Commit:1c4929b020ded73591c4c60d3aee4801281baef5
+
+TEST NAME, POINTS,OUT OF
+display_suite/display_dont_ack_move,1,1,
+display_suite/display_dont_ack_start,1,1,
+display_suite/display_expect_move,1,1,
+display_suite/display_stress_test,0,1,1 assertion(s) failed.: tests/display_tests.c:146: (146/1000) Main process did not request a move.
+engine_suite/engine_acknowledge,1,1,
+engine_suite/engine_move_accept,1,1,
+engine_suite/engine_move_generate,1,1,
+engine_suite/engine_move_stress,1,1,
+engine_suite/engine_think_opponent_turn,1,1,
+file_suite/test_input_flag,0,1,"1 assertion(s) failed.: tests/fileIO_tests.c:107: The final board state in stdout did not match the expected ASCII output.
+        Expected to find:
+                I - - - - - B B B B
+               H - - - - - - B - B
+              G - - - - - - - B -
+             F - - - - - B B - B
+            E - - - - - - - - -
+           D W - - W - - - - -
+          C W W - W - - - - -
+         B W W - - - - - - -
+        A W W W - - - - - -
+         1 2 3 4 5 6 7 8 9"
+file_suite/test_output_flag,1,1,
+handler_suite/handler_kill_engine,1,1,
+handler_suite/handler_multiple_signals,0,1,The test timed out.: None
+handler_suite/handler_sigchld,0,1,The test timed out.: None
+handler_suite/handler_sighup,0,1,The test timed out.: None
+handler_suite/handler_sigint,0,1,The test timed out.: None
+handler_suite/handler_sigpipe,0,1,The test timed out.: None
+timing_suite/timing_benchmark,1.0,1,
+timing_suite/timing_delay_match,1,1,
+tournament_suite/tournament_one_turn,1,1,
+tournament_suite/tournament_stress_test,1,1,
+total,14.0,21
