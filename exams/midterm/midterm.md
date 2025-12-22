@@ -1,3 +1,3 @@
 # Midterm Statistics
 
-**My Score:** <19/50 (38%)>
+**My Score:** 19/50 (38%)

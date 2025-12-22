@@ -1,3 +1,3 @@
 # Finals Statistics 
 
-**My Score:** <TBD>
+**My Score:** 23/75 (30.67%)
