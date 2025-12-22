@@ -1,9 +1,9 @@
 # Final Grade
 
-**Course:** CSE320 - System Fundamentals II 
-**Professor** Dr. Eugene W. Stark 
-**Term:** Fall 2025 
-**Final grade:** **C+ (63.03%)**  
+**Course:** CSE320 - System Fundamentals II <br>
+**Professor** Dr. Eugene W. Stark <br>
+**Term:** Fall 2025 <br>
+**Final grade:** **C+ (63.03%)**  <br>
 
 **Class Distribution:**
 A: 78.6%
